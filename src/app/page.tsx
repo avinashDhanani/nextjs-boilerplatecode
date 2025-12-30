@@ -72,7 +72,7 @@ export default function Home() {
 
   return (
     <main style={{ padding: '2rem', maxWidth: '800px', margin: '0 auto' }}>
-      <h1>Welcome to Next.js Template with Prisma</h1>
+      <h1>Welcome to Next.js Template with Sequelize</h1>
       <p>Database connection test - Create and view test records.</p>
 
       {/* Create new test record */}

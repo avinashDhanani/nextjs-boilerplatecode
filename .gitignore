@@ -65,7 +65,6 @@ node_modules/
 ehthumbs.db
 Thumbs.db
 
-# Prisma
 # Keep environment variables out of version control
 .env
 
