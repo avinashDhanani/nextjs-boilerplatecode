@@ -8,6 +8,8 @@ A clean, modular Next.js project template with TypeScript, ready for building an
 /
 ├── config/                 # Sequelize configuration
 │   └── config.js          # Database configuration for different environments
+├── migrations/             # Database migration files
+│   └── [timestamp]-migration-name.js  # Migration files
 ├── seeds/                  # Database seed files
 │   └── seed.ts            # Database seed script
 ├── src/
@@ -154,12 +156,23 @@ Full TypeScript support with:
 1. Update or create Sequelize models in `src/models/`
 2. Generate and run migrations:
    ```bash
+   # Generate a new migration
    npx sequelize-cli migration:generate --name add-column-to-table
-   # Edit the generated migration file
+
+   # Edit the generated migration file in migrations/ folder
+   # Then run the migration
    npm run db:migrate
+
+   # Undo last migration (if needed)
+   npm run db:migrate:undo
    ```
 3. Update the database connection in `src/lib/database.ts` if needed
 4. Update seed files in `seeds/` as necessary
+
+### Migration Files
+- **Location**: `migrations/` directory
+- **Tracking**: Sequelize automatically creates `SequelizeMeta` table to track applied migrations
+- **Naming**: Use descriptive names like `add-user-email-field` or `create-products-table`
 
 ## Database Setup
 
